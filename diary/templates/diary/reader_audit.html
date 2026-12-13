@@ -1,0 +1,11 @@
+{% extends "diary/base.html" %}
+{% block content %}
+<p><a href="{% url 'reader_home' %}">← Übersicht</a></p>
+<h1>Änderungsprotokoll</h1>
+<form method="get"><p>Von <input type="date" name="von" value="{{ d1|date:'Y-m-d' }}"> bis <input type="date" name="bis" value="{{ d2|date:'Y-m-d' }}"> <button type="submit">Anzeigen</button></p></form>
+<p>Hash-Kette: {% if chain_ok %}in Ordnung ({{ chain_count }} Ereignisse){% else %}<b>FEHLERHAFT</b>{% endif %}</p>
+<table style="font-size:14px;border-collapse:collapse" border="1">
+<tr><th>Zeitpunkt</th><th>Tag</th><th>Feld</th><th>Alt → Neu</th><th>Akteur</th></tr>
+{% for e, label in events %}<tr><td>{{ e.ts|date:"d.m.Y H:i:s" }}</td><td>{{ e.entry_date|date:"d.m.Y" }}</td><td>{{ label }}</td><td>{{ e.old_value|default_if_none:"" }} → {{ e.new_value|default_if_none:"" }}</td><td>{{ e.actor }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

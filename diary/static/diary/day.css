@@ -1,0 +1,38 @@
+.banner { position: sticky; top: 0; z-index: 10; background: #b00020; color: #fff; padding: 16px; font-weight: bold; border-radius: 6px; }
+.topbar { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.status { color: #555; }
+.section { border: 2px solid #333; border-radius: 8px; margin: 20px 0; padding: 0 16px 16px; }
+.section > summary { font-size: 22px; font-weight: bold; padding: 14px 0; cursor: pointer; min-height: 44px; }
+.hint { color: #444; font-size: 16px; margin-top: 0; }
+h3 { margin: 24px 0 4px; }
+.item { padding: 12px 0; border-top: 1px solid #ccc; }
+.item-label { font-weight: 600; margin-bottom: 8px; }
+.num { color: #777; font-weight: normal; font-size: 14px; }
+.item-fields, .row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.flabel { font-size: 15px; color: #444; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt span { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 16px; border: 2px solid #333; border-radius: 8px; background: #fff; }
+.opt input:checked + span { background: #1a4fa0; color: #fff; border-color: #1a4fa0; }
+.opt input:focus-visible + span { outline: 3px solid #f90; }
+.counter { display: inline-flex; align-items: center; gap: 10px; }
+.counter button { width: 52px; font-size: 26px; }
+.counter output { min-width: 36px; text-align: center; font-size: 24px; font-weight: bold; }
+.timewrap { display: inline-flex; gap: 8px; }
+textarea { font-size: 18px; width: 100%; min-width: 280px; padding: 8px; }
+input[type=text] { padding: 4px 8px; border: 2px solid #333; border-radius: 6px; }
+.w-textarea { flex: 1 1 100%; }
+.rows { width: 100%; }
+.row { border: 1px dashed #888; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.link { background: none; border: none; color: #1a4fa0; text-decoration: underline; cursor: pointer; }
+.nachtraege { color: #444; }
+.nt { margin-right: 8px; }
+.nav { margin: 0 0 8px; }
+.nav a { color: #1a4fa0; }
+.done { margin: 24px 0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.big { font-size: 22px; min-height: 56px; padding: 8px 28px; }
+.hours .seg { gap: 4px; }
+.hours .opt { touch-action: none; user-select: none; -webkit-user-select: none; }
+.hours .opt span { padding: 0 6px; min-width: 44px; text-align: center; }

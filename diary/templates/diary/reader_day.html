@@ -1,0 +1,15 @@
+{% extends "diary/base.html" %}
+{% block content %}
+<p><a href="{% url 'reader_home' %}">← Übersicht</a></p>
+<h1>{{ entry.date|date:"l, d.m.Y" }}</h1>
+<p>Status: {{ entry.get_status_display }}{% if entry.done_at %} · Digital geführt, bestätigt am {{ entry.done_at|date:"d.m.Y H:i" }} Uhr{% endif %}<br>
+Nachträge: {{ entry.nachtraege|join:", "|default:"–" }}</p>
+{% for title, items in summary %}
+<h2>{{ title }}</h2>
+<table>{% for label, numbers, lines in items %}{% if lines %}
+<tr><td style="vertical-align:top;padding-right:16px">{{ label }}{% if numbers %} <small style="color:#777">{{ numbers }}</small>{% endif %}</td><td>{% for l in lines %}{{ l }}<br>{% endfor %}</td></tr>{% endif %}{% endfor %}</table>
+{% endfor %}
+<h2>Änderungsprotokoll dieses Tages</h2>
+<table style="font-size:14px">{% for e, label in events %}
+<tr><td>{{ e.ts|date:"d.m.Y H:i:s" }}</td><td>{{ label }}</td><td>{{ e.old_value|default_if_none:"" }} → {{ e.new_value|default_if_none:"" }}</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "diary/base.html" %}
+{% block content %}
+<p><a href="{% url 'writer_home' token=token %}">← Übersicht</a></p>
+<h1>Hilfe</h1>
+<ul>
+  <li>Alles wird automatisch gespeichert. Unten oder oben steht „Gespeichert“ mit der Uhrzeit; einen Speichern-Knopf gibt es nicht.</li>
+  <li>Wenn das Internet ausfällt, erscheint ein roter Hinweis. Ihre Eingaben bleiben im Browser erhalten und werden automatisch nachgesendet. Bitte die Seite dann nicht schließen.</li>
+  <li>Ehrlich ausfüllen: Gute Tage und Dinge, die sie selbst schafft, gehören genauso hinein.</li>
+  <li>Am selben Tag ausfüllen. Spätere Ergänzungen werden automatisch als „Nachträge“ vermerkt.</li>
+  <li>Ein Kreuz genügt. Was nicht vorkam, bleibt leer (Zähler bei 0).</li>
+  <li>Bedeutung: <b>selbst</b> = macht es allein · <b>meist selbst</b> = sie macht das meiste selbst, es wird wenig geholfen · <b>viel Hilfe</b> = sie macht nur einen kleinen Teil · <b>volle Hilfe</b> = sie trägt (fast) nichts bei. Erinnern, Anleiten und Beaufsichtigen zählen als Hilfe.</li>
+  <li>Mindestens 14 Tage hintereinander, besser 4 Wochen.</li>
+</ul>
+{% endblock %}

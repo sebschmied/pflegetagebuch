@@ -2,4 +2,19 @@
 {% block content %}
 <h1>Pflegetagebuch (Lesezugriff)</h1>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Abmelden</button></form>
+<form method="get">
+  <p>Von <input type="date" name="von" value="{{ d1|date:'Y-m-d' }}"> bis <input type="date" name="bis" value="{{ d2|date:'Y-m-d' }}"> <button type="submit">Anzeigen</button></p>
+</form>
+<p>
+  Export:
+  <a href="{% url 'reader_export' %}?format=pdf&von={{ d1|date:'Y-m-d' }}&bis={{ d2|date:'Y-m-d' }}">PDF</a> ·
+  <a href="{% url 'reader_export' %}?format=xlsx&von={{ d1|date:'Y-m-d' }}&bis={{ d2|date:'Y-m-d' }}">Excel</a> ·
+  <a href="{% url 'reader_export' %}?format=csv&von={{ d1|date:'Y-m-d' }}&bis={{ d2|date:'Y-m-d' }}">CSV (ZIP)</a> ·
+  <a href="{% url 'reader_audit' %}?von={{ d1|date:'Y-m-d' }}&bis={{ d2|date:'Y-m-d' }}">Änderungsprotokoll</a>
+</p>
+<p>Hash-Kette: {% if chain.0 %}in Ordnung ({{ chain.1 }} Ereignisse){% else %}<b>FEHLERHAFT</b>{% endif %}</p>
+<ul>
+  {% for e in entries %}<li><a href="{% url 'reader_day' day=e.date|date:'Y-m-d' %}">{{ e.date|date:"D d.m.Y" }}</a> – {{ e.get_status_display }}{% if e.nachtraege %} (Nachträge: {{ e.nachtraege|join:", " }}){% endif %}</li>
+  {% empty %}<li>Keine Einträge im Zeitraum.</li>{% endfor %}
+</ul>
 {% endblock %}

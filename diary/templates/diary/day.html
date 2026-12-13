@@ -1,0 +1,67 @@
+{% extends "diary/base.html" %}
+{% load static diary_extras %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'diary/day.css' %}">
+<div id="day" data-day="{{ day|date:'Y-m-d' }}" data-save-url="{{ save_url }}" data-csrf="{{ csrf_token }}" data-done-url="{{ done_url }}" data-new="{{ new_row }}">
+  <div id="banner" class="banner" role="alert" hidden>
+    Speichern gerade nicht möglich – Ihre Eingaben sind sicher im Browser gespeichert. Es wird automatisch weiter versucht. Bitte diese Seite nicht schließen.
+  </div>
+  <p class="nav"><a href="{% url 'writer_home' token=token %}">← Übersicht</a> · <a href="{% url 'help' token=token %}">Hilfe</a></p>
+  <div class="topbar">
+    <h1>{{ day|date:"l, j. F Y" }}</h1>
+    <span id="status" class="status">Bereit</span>
+  </div>
+
+  {% for section in sections %}
+  <details class="section" {% if not section.collapsed %}open{% endif %}>
+    <summary>{{ section.title }}</summary>
+    {% if section.hint %}<p class="hint">{{ section.hint }}</p>{% endif %}
+    {% for item in section.items %}
+      {% if not item.fields %}
+        <h3>{{ item.label }}</h3>
+      {% else %}
+      <div class="item">
+        <div class="item-label">{{ item.label }}{% if item.numbers %} <small class="num">{{ item.numbers }}</small>{% endif %}</div>
+        <div class="item-fields">
+          {% for f in item.fields %}
+            {% if f.widget == "rows" %}
+              <div class="rows" data-rows="{{ f.id }}">
+                <div class="rows-list">
+                  {% for row in values|get:f.id %}
+                    <div class="row" data-uid="{{ row.uid }}">
+                      {% for col in f.columns %}
+                        {% include "diary/_field.html" with f=col value=row|get:col.id name_prefix=row.uid %}
+                      {% endfor %}
+                      <button type="button" class="link" data-act="delrow">Eintrag entfernen</button>
+                    </div>
+                  {% endfor %}
+                </div>
+                <button type="button" data-act="addrow">Eintrag hinzufügen</button>
+                <template>
+                  <div class="row" data-uid="__UID__">
+                    {% for col in f.columns %}
+                      {% include "diary/_field.html" with f=col value="" name_prefix="__UID__" %}
+                    {% endfor %}
+                    <button type="button" class="link" data-act="delrow">Eintrag entfernen</button>
+                  </div>
+                </template>
+              </div>
+            {% else %}
+              {% include "diary/_field.html" with f=f value=values|get:f.id name_prefix="" %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </details>
+  {% endfor %}
+
+  <div class="done">
+    <button type="button" id="done-btn" class="big">Fertig für heute</button>
+    <span id="done-info">{% if done_at %}Bestätigt am {{ done_at|date:"d.m.Y H:i" }} Uhr{% endif %}</span>
+  </div>
+  <p class="nachtraege">Nachträge: {% for n in nachtraege %}<span class="nt">{{ n }}</span>{% empty %}–{% endfor %}</p>
+</div>
+<script src="{% static 'diary/day.js' %}"></script>
+{% endblock %}

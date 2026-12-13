@@ -1,5 +1,43 @@
 {% extends "diary/base.html" %}
 {% block content %}
+<style>
+  .big { font-size: 22px; min-height: 56px; padding: 12px 24px; display: inline-block; border: 2px solid #1a4fa0; border-radius: 8px; background: #1a4fa0; color: #fff; text-decoration: none; margin: 0 12px 12px 0; }
+  .big.alt { background: #fff; color: #1a4fa0; }
+  table.cal { border-collapse: separate; border-spacing: 6px; width: 100%; table-layout: fixed; }
+  .cal th { font-weight: normal; color: #555; }
+  .cal td { padding: 0; }
+  .cal a, .cal span.d { display: block; min-height: 60px; padding: 6px; border: 2px solid #999; border-radius: 8px; text-decoration: none; color: #111; background: #fff; }
+  .cal .future { color: #aaa; border-color: #ddd; }
+  .cal .started { background: #fff3c4; border-color: #c9a400; }
+  .cal .done { background: #cfeccf; border-color: #2e7d32; }
+  .cal .gap { border-color: #b00020; border-width: 3px; }
+  .cal .today { outline: 3px solid #1a4fa0; }
+  .legend { color: #444; font-size: 16px; }
+  .monthnav { display: flex; justify-content: space-between; align-items: center; }
+  .monthnav a { color: #1a4fa0; }
+</style>
 <h1>Pflegetagebuch</h1>
-<p>Heute ist {{ today|date:"l, j. F Y" }}.</p>
+<p>
+  <a class="big" href="{% url 'day' token=token day=today|date:'Y-m-d' %}">Heute</a>
+  <a class="big alt" href="{% url 'day' token=token day=today|date:'Y-m-d' %}?neu=besonderes">Besonderes jetzt notieren</a>
+</p>
+<div class="monthnav">
+  <a href="?monat={{ prev_month }}">← zurück</a>
+  <h2>{{ month_label }}</h2>
+  {% if next_month %}<a href="?monat={{ next_month }}">weiter →</a>{% else %}<span></span>{% endif %}
+</div>
+<table class="cal">
+  <tr><th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th><th>Sa</th><th>So</th></tr>
+  {% for week in weeks %}<tr>
+    {% for c in week %}<td>
+      {% if c %}
+        {% if c.future %}<span class="d future">{{ c.date.day }}</span>
+        {% else %}<a href="{% url 'day' token=token day=c.date|date:'Y-m-d' %}" class="{{ c.status }}{% if c.gap %} gap{% endif %}{% if c.today %} today{% endif %}">{{ c.date.day }}<br><small>{% if c.status == 'done' %}fertig{% elif c.status == 'started' %}begonnen{% elif c.gap %}fehlt{% endif %}</small></a>
+        {% endif %}
+      {% endif %}
+    </td>{% endfor %}
+  </tr>{% endfor %}
+</table>
+<p class="legend">Gelb = begonnen · Grün = fertig · Rot umrandet = fehlt noch</p>
+<p><a href="{% url 'help' token=token %}">Hilfe</a></p>
 {% endblock %}

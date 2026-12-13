@@ -1,0 +1,26 @@
+{% load diary_extras %}<div class="field w-{{ f.widget }}{% if f.css %} {{ f.css }}{% endif %}"{% if f.clear_when %} data-clear="{{ f.clear_when.0 }}:{{ f.clear_when.1 }}"{% endif %}>
+{% if f.label %}<span class="flabel">{{ f.label }}</span>{% endif %}
+{% if f.widget == "scale5" or f.widget == "choice" %}
+  <div class="seg" role="radiogroup">
+    {% for o in f.options %}<label class="opt"><input type="radio" name="{{ name_prefix }}{{ f.id }}" value="{{ o.0 }}" data-key="{{ f.id }}" data-widget="{{ f.widget }}"{% if value == o.0 %} checked{% endif %}><span>{{ o.1 }}</span></label>{% endfor %}
+  </div>
+{% elif f.widget == "multi" %}
+  <div class="seg">
+    {% for o in f.options %}<label class="opt"><input type="checkbox" value="{{ o.0 }}" data-key="{{ f.id }}" data-widget="multi"{% if value|has:o.0 %} checked{% endif %}><span>{{ o.1 }}</span></label>{% endfor %}
+  </div>
+{% elif f.widget == "counter" %}
+  <span class="counter" data-key="{{ f.id }}" data-widget="counter" data-value="{{ value|default:0 }}">
+    <button type="button" data-act="dec" aria-label="weniger">−</button>
+    <output>{{ value|default:0 }}</output>
+    <button type="button" data-act="inc" aria-label="mehr">+</button>
+  </span>
+{% elif f.widget == "textarea" %}
+  <textarea rows="3" data-key="{{ f.id }}" data-widget="textarea">{{ value }}</textarea>
+{% elif f.widget == "time" %}
+  <span class="timewrap"><input type="text" size="6" inputmode="numeric" placeholder="hh:mm" value="{{ value }}" data-key="{{ f.id }}" data-widget="time"><button type="button" data-act="now">Jetzt</button></span>
+{% elif f.widget == "number" %}
+  <input type="text" size="6" inputmode="numeric" value="{{ value }}" data-key="{{ f.id }}" data-widget="number">
+{% else %}
+  <input type="text" value="{{ value }}" data-key="{{ f.id }}" data-widget="text">
+{% endif %}
+</div>
