@@ -309,6 +309,20 @@
     }
   }
 
+  function grow(ta) {
+    if (!ta.offsetParent) return;
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+  }
+  function growAll() { root.querySelectorAll('textarea').forEach(grow); }
+  root.addEventListener('input', function (e) {
+    if (e.target.matches('textarea')) grow(e.target);
+  });
+  root.addEventListener('toggle', growAll, true);
+  root.addEventListener('click', function () { setTimeout(growAll, 0); });
+  window.addEventListener('resize', growAll);
+  growAll();
+
   window.addEventListener('beforeunload', function () { flush(); });
   window.addEventListener('online', flush);
 

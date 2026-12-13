@@ -15,7 +15,7 @@
     <button type="button" data-act="inc" aria-label="mehr">+</button>
   </span>
 {% elif f.widget == "textarea" %}
-  <textarea rows="3" data-key="{{ f.id }}" data-widget="textarea">{{ value }}</textarea>
+  <textarea rows="1" data-key="{{ f.id }}" data-widget="textarea">{{ value }}</textarea>
 {% elif f.widget == "time" %}
   <span class="timewrap"><input type="text" size="6" inputmode="numeric" placeholder="hh:mm" value="{{ value }}" data-key="{{ f.id }}" data-widget="time"><button type="button" data-act="now">Jetzt</button></span>
 {% elif f.widget == "number" %}
