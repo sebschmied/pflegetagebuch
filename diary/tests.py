@@ -18,7 +18,7 @@ def _setup(settings):
 def test_valid_token(client):
     r = client.get(f"/s/{TOKEN}/", follow=True)
     assert r.status_code == 200
-    assert r["Referrer-Policy"] == "no-referrer"
+    assert r["Referrer-Policy"] == "same-origin"
     assert "noindex" in r["X-Robots-Tag"]
 
 
