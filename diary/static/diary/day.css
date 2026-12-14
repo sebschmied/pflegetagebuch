@@ -23,7 +23,7 @@ h3 { margin: 24px 0 4px; }
 .timewrap { display: inline-flex; gap: 8px; }
 textarea { font-size: 18px; width: 100%; min-width: 280px; padding: 8px; resize: none; overflow: hidden; box-sizing: border-box; }
 input[type=text] { padding: 4px 8px; border: 2px solid #333; border-radius: 6px; }
-.w-textarea { flex: 1 1 100%; }
+.w-text, .w-textarea { flex: 1 1 100%; }
 .rows { width: 100%; }
 .row { border: 1px dashed #888; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
 .link { background: none; border: none; color: #1a4fa0; text-decoration: underline; cursor: pointer; }
