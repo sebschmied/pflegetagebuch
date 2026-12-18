@@ -92,6 +92,8 @@ def day_summary(entry):
     for section in SECTIONS:
         items = []
         for item in section.items:
+            if item.retired and not any(data.get(f.id) not in (None, "", []) for f in item.fields):
+                continue
             lines = []
             for f in item.fields:
                 v = value_of(f, data)
@@ -292,6 +294,8 @@ def build_pdf(d1, d2):
             story.append(P(section.title, h2))
             rows = []
             for item in section.items:
+                if item.retired and not any(e.data.get(f.id) not in (None, "", []) for f in item.fields):
+                    continue
                 cells = []
                 for f in item.fields:
                     cells += field_flowables(f, value_of(f, e.data))

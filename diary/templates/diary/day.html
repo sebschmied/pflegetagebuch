@@ -17,7 +17,8 @@
     <summary>{{ section.title }}</summary>
     {% if section.hint %}<p class="hint">{{ section.hint }}</p>{% endif %}
     {% for item in section.items %}
-      {% if not item.fields %}
+      {% if item.retired %}
+      {% elif not item.fields %}
         <h3>{{ item.label }}</h3>
       {% else %}
       <div class="item">

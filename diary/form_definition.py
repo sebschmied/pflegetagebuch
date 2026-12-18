@@ -25,6 +25,7 @@ class Item:
     label: str
     numbers: str = ""
     fields: tuple = ()
+    retired: bool = False  # not offered in the form anymore; old values still shown in exports
 
 
 @dataclass(frozen=True)
@@ -103,7 +104,7 @@ SECTIONS = (
     Section("nacht", "Letzte Nacht", (
         Item("nacht_zeiten", "Zu Bett / aufgewacht", "", (
             _f("nacht_bett", "time", "Zu Bett um"), _f("nacht_auf", "time", "Morgens aufgewacht um"),
-        )),
+        ), retired=True),
         Item("nacht_gerufen", "Nachts gerufen / geweckt", "", (
             _yn("nacht_gerufen"), _f("nacht_gerufen_x", "counter", "wie oft", clear_when=("nacht_gerufen", "nein")),
         )),

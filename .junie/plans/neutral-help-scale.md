@@ -46,15 +46,15 @@ Custom domain, backups automation beyond `export_all`, code changes beyond the s
 
 # Delivery Steps
 
-### * Step 1: Make the repo Railway-ready
-Pushing the repo yields a deploy that migrates and serves automatically.
+### ✓ Step 1: Make the repo Railway-ready — complete
+The latest GitHub changes include Railway startup configuration and public-domain handling; this stage is complete.
 
-- Add `railway.json` with start command running migrate, collectstatic, gunicorn.
-- Add `RAILWAY_PUBLIC_DOMAIN` handling for hosts/CSRF in `config/settings.py`.
-- Update `.env.example` and README Deploy section; run `uv run pytest`.
+- `railway.json` runs migrate, collectstatic, and gunicorn on startup.
+- `config/settings.py` adds `RAILWAY_PUBLIC_DOMAIN` to allowed hosts and trusted CSRF origins.
+- README deployment instructions are updated.
 
-### * Step 2: Step-by-step Railway guide with tokens and reader user
-User has an ordered checklist to deploy, set secrets, create the reader, and verify.
+### ! Step 2: Finish Railway production setup
+The Railway deployment is checked, and the reader can log in and verify saved entries.
 
 - Provide the walkthrough above (project, Postgres, variables, domain, createsuperuser, smoke test).
 - Explain write token vs reader login and token rotation/backups.
