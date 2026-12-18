@@ -13,6 +13,7 @@
   </div>
 
   {% for section in sections %}
+  {% if section.active %}
   <details class="section" {% if not section.collapsed %}open{% endif %}>
     <summary>{{ section.title }}</summary>
     {% if section.hint %}<p class="hint">{{ section.hint }}</p>{% endif %}
@@ -56,6 +57,7 @@
       {% endif %}
     {% endfor %}
   </details>
+  {% endif %}
   {% endfor %}
 
   <div class="done">

@@ -36,6 +36,10 @@ class Section:
     hint: str = ""
     collapsed: bool = False
 
+    @property
+    def active(self):
+        return any(not i.retired for i in self.items)
+
 
 def _slug(label):
     s = label.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
@@ -79,15 +83,16 @@ def _who(id):
     return _f(id, "multi", "Wer hat geholfen?", WHO)
 
 
-def _scale(id, label, numbers, *extra):
+def _scale(id, label, numbers, *extra, retired=False):
     return Item(
         id, label, numbers,
         (_f(id, "scale5", "", SCALE, default="nicht_heute"), _who(f"{id}_wer"), _f(f"{id}_note", "text", "Notiz"), *extra),
+        retired=retired,
     )
 
 
-def _count(id, label, numbers, *extra):
-    return Item(id, label, numbers, (_f(id, "counter"), *extra))
+def _count(id, label, numbers, *extra, retired=False):
+    return Item(id, label, numbers, (_f(id, "counter"), *extra), retired=retired)
 
 
 SECTIONS = (
@@ -116,13 +121,13 @@ SECTIONS = (
                 "Toilette|Windel nass|verwirrt / Wahnidee|schlecht / Schmerz|Angst / Unruhe|anderes")),
             _f("nacht_grund_text", "text", "anderes:"),
         )),
-        Item("nacht_umher", "Nachts selbst umhergelaufen", "", (_yn("nacht_umher"),)),
+        Item("nacht_umher", "Nachts selbst umhergelaufen", "", (_yn("nacht_umher"),), retired=True),
     )),
     Section("a", "A. Wer hat heute wie viel geholfen?", (
         _scale("a_waschen_ober", "Waschen Oberkörper / Bauch", "4.1"),
         _scale("a_intim", "Intimbereich waschen", "4.3"),
         _scale("a_kaemmen", "Kämmen, Gesicht, Zähne / Prothese", "4.2"),
-        _scale("a_haare_duschen", "Haare waschen / Duschen", "4.4"),
+        _scale("a_haare_duschen", "Haare waschen / Duschen", "4.4", retired=True),
         _scale("a_anziehen_ober", "Anziehen Oberkörper", "4.5"),
         _scale("a_anziehen_unter", "Anziehen Unterkörper, Strümpfe, Schuhe", "4.6"),
         _scale("a_toilette", "Toilette (Hinsetzen, Putzen, Anziehen)", "4.10",
@@ -136,7 +141,7 @@ SECTIONS = (
         _scale("a_bett_drehen", "Im Bett drehen / aufrichten / hinlegen", "1.1"),
         _scale("a_umsetzen", "Umsetzen: Stuhl, Sofa, Toilette, Auto", "1.3",
                _f("a_umsetzen_hilfe", "counter", "x Hilfe nötig")),
-        _scale("a_treppe", "Treppe", "1.5"),
+        _scale("a_treppe", "Treppe", "1.5", retired=True),
     ), hint="selbst = macht es allein · meist selbst = sie macht das meiste selbst, es wird wenig geholfen · "
             "viel Hilfe = sie macht nur einen kleinen Teil · volle Hilfe = sie trägt (fast) nichts bei. "
             "Erinnern, Anleiten und Beaufsichtigen zählen als Hilfe."),
@@ -156,7 +161,7 @@ SECTIONS = (
         )),
         Item("b_behandlung", "Sonstige Behandlung / Messung", "5.6, 5.11", (
             _yn("b_behandlung"), _f("b_behandlung_text", "text", "was"),
-        )),
+        ), retired=True),
         Item("b_hilfsmittel", "Hilfsmittel benutzt", "5.7", (
             _f("b_hilfsmittel", "multi", "", _o("Dekubitus-Matratze|Kran|Toilettensitz|Rollator|anderes")),
             _f("b_kran_x", "counter", "Kran x"), _f("b_hilfsmittel_text", "text", "anderes:"),
@@ -165,7 +170,7 @@ SECTIONS = (
             _yn("b_termin"), _f("b_termin_wohin", "text", "wohin"),
             _f("b_termin_std", "number", "Dauer (Std.)", clear_when=("b_termin", "nein")),
             _f("b_termin_begleitung", "multi", "", (("ja", "Begleitung nötig"),)),
-        )),
+        ), retired=True),
         Item("b_allein", "Allein gelassen / Aufsicht", "2.8, 1.4", (
             _f("b_allein", "choice", "", _o("nie allein|ja"), default="nie_allein"),
             _f("b_allein_std", "number", "ca. Std.", clear_when=("b_allein", "nie_allein")),
@@ -179,10 +184,10 @@ SECTIONS = (
                 _f("geloest", "multi", "Wie gelöst", _o("ich allein|zu zweit|Kran|Fremde")),
                 _f("wer", "multi", "Wer", WHO),
             )),
-        )),
-        Item("c_sitzen", "Sitzen am Stück max. (min)", "", (_f("c_sitzen_max", "number"),)),
-        Item("c_dreh", "Drehschwindel", "", (_yn("c_drehschwindel"),)),
-        Item("c_sturz", "Sturz (Details unter „Besonderes“)", "", (_yn("c_sturz"),)),
+        ), retired=True),
+        Item("c_sitzen", "Sitzen am Stück max. (min)", "", (_f("c_sitzen_max", "number"),), retired=True),
+        Item("c_dreh", "Drehschwindel", "", (_yn("c_drehschwindel"),), retired=True),
+        Item("c_sturz", "Sturz (Details unter „Besonderes“)", "", (_yn("c_sturz"),), retired=True),
     ), hint="Nur wenn es vorkam.", collapsed=True),
     Section("d", "D. Verhalten & Alltag", (
         Item("d_gedaechtnis", "Gedächtnis & Verstehen – nur ankreuzen, was heute vorkam", "", ()),
@@ -192,18 +197,18 @@ SECTIONS = (
         _count("d_aufforderung", "Aufforderung nicht verstanden oder ignoriert", "2.10"),
         _count("d_nicht_erkannt", "Bekannte Person oder Ort nicht erkannt / orientierungslos", "2.1, 2.2"),
         _count("d_nicht_gemeldet", "Durst / Toilette nicht gemeldet; Missgeschick nicht bemerkt", "2.9, 4.11"),
-        _count("d_gefahr", "Gefahr oder eigene Kräfte falsch eingeschätzt", "2.8"),
+        _count("d_gefahr", "Gefahr oder eigene Kräfte falsch eingeschätzt", "2.8", retired=True),
         Item("d_mehrschritt", "Mehrschrittige Handlung allein geschafft?", "2.5", (
             _yn("d_mehrschritt"), _f("d_mehrschritt_text", "text", "welche"),
-        )),
+        ), retired=True),
         Item("d_verhalten", "Verhalten & Stimmung", "", ()),
         _count("d_verwirrt", "Verwirrte Aussagen / falsche Überzeugungen", "3.9"),
         _count("d_jammern", "Wiederholtes Jammern / Rufen, bis Wunsch erfüllt ist", "3.7"),
         _count("d_essen_einfordern", "Sehr oft Essen eingefordert", ""),
         _count("d_abgelehnt", "Hilfe abgelehnt oder Mithilfe verweigert", "3.8, 3.13"),
-        _count("d_selbstschaedigend", "Selbstschädigendes Verhalten (unbeaufsichtigt)", "3.3"),
-        _count("d_bestellungen", "Sinnlose Bestellungen / Käufe", "3.13"),
-        _count("d_unpassend", "Sozial unpassendes Verhalten", "3.12"),
+        _count("d_selbstschaedigend", "Selbstschädigendes Verhalten (unbeaufsichtigt)", "3.3", retired=True),
+        _count("d_bestellungen", "Sinnlose Bestellungen / Käufe", "3.13", retired=True),
+        _count("d_unpassend", "Sozial unpassendes Verhalten", "3.12", retired=True),
         Item("d_antrieb", "Antriebslos / niedergedrückt", "3.11", (
             _f("d_antrieb", "choice", "", _o("kaum|zeitweise|den ganzen Tag")),
         )),
@@ -215,7 +220,7 @@ SECTIONS = (
         )),
         Item("d_gestaltet", "Tag selbst gestaltet, eigene Idee oder Entscheidung?", "2.6, 6.1, 6.4", (
             _yn("d_gestaltet"), _f("d_gestaltet_text", "text", "was"),
-        )),
+        ), retired=True),
         Item("d_gespraech", "Gespräch heute", "6.5, 2.11", (
             _f("d_gespraech", "multi", "", _o("keins|einsilbig|normal")),
         )),
@@ -230,7 +235,7 @@ SECTIONS = (
         Item("d_spaziergang", "Spaziergang", "6.3, 1.4", (
             _yn("d_spaziergang"), _f("d_spaz_m", "number", "Meter", clear_when=("d_spaziergang", "nein")), _f("d_spaz_min", "number", "Minuten", clear_when=("d_spaziergang", "nein")),
             _f("d_spaz_pausen", "counter", "Pausen", clear_when=("d_spaziergang", "nein")), _f("d_spaz_rollator", "choice", "Rollator", _o("ja|nein"), clear_when=("d_spaziergang", "nein")),
-        )),
+        ), retired=True),
     ), hint="Zähler: 0 = kam nicht vor."),
     Section("e", "E. Freitext", (
         Item("e_besonderes", "Besonderes heute", "", (
