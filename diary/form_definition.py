@@ -214,10 +214,12 @@ SECTIONS = (
         )),
         Item("d_alltag", "Alltag & Kontakte", "", ()),
         Item("nacht_schlaf", "Schlaf / Wachzustand über den Tag", "", (
-            _f("nacht_schlaf_h", "multi", "Geschlafen (Stunden anklicken)", HOURS, css="hours"),
-            _f("nacht_wach_h", "multi", "Wach", HOURS, css="hours"),
+            _f("nacht_schlaf_h", "multi", "Geschlafen (Stunde antippen = schlafen, nochmal = wach)", HOURS, css="hours"),
             _f("nacht_schlaf", "textarea", "Notiz (optional)"),
         )),
+        Item("nacht_wach_alt", "Wach (Stunden)", "", (
+            _f("nacht_wach_h", "multi", "Wach", HOURS, css="hours"),
+        ), retired=True),
         Item("d_gestaltet", "Tag selbst gestaltet, eigene Idee oder Entscheidung?", "2.6, 6.1, 6.4", (
             _yn("d_gestaltet"), _f("d_gestaltet_text", "text", "was"),
         ), retired=True),
