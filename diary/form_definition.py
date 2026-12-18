@@ -152,7 +152,8 @@ SECTIONS = (
             _who("b_medikamente_pd"),
         )),
         Item("b_verband", "Verbandswechsel Unterbauch / Leiste", "5.8", (
-            _yn("b_verband"), _f("b_verband_zeit", "time", "Uhrzeit"),
+            _yn("b_verband"), _f("b_verband_zeit", "time", "Uhrzeit morgens"),
+            _f("b_verband_zeit_abend", "time", "Uhrzeit abends"),
             _f("b_verband_haut", "multi", "Haut", _o("ok|gerötet|nässt / offen")),
             _who("b_verband_wer"),
         )),
